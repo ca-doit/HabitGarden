@@ -7,8 +7,8 @@ import {
   TimeOfDay,
 } from '../types/garden';
 
-export const STORAGE_KEY = 'chandra_night_garden_v1';
-const LEGACY_STORAGE_KEY = 'chandra_habit_garden_v1';
+export const STORAGE_KEY = 'night_habit_garden_v1';
+const LEGACY_KEYS = ['chandra_night_garden_v1', 'chandra_habit_garden_v1'];
 
 export interface SpeciesMeta {
   id: FlowerSpecies;
@@ -136,7 +136,7 @@ export function getEffectiveTodayStr(dayOffset: number): string {
 export function createInitialGardenState(): GardenState {
   const today = formatLocalDate(new Date());
   return {
-    userName: 'Chandra',
+    userName: 'Buddy',
     dayOffset: 0,
     skyPreference: 'night',
     habits: [
@@ -190,8 +190,14 @@ export function loadGardenState(): GardenState {
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<GardenState>;
       if (Array.isArray(parsed.habits)) {
+        const cleanName =
+          parsed.userName &&
+          parsed.userName !== 'Chandra' &&
+          parsed.userName !== 'Friend'
+            ? parsed.userName
+            : 'Buddy';
         return {
-          userName: parsed.userName || 'Chandra',
+          userName: cleanName,
           dayOffset: typeof parsed.dayOffset === 'number' ? parsed.dayOffset : 0,
           skyPreference: parsed.skyPreference || 'night',
           habits: parsed.habits,
@@ -199,17 +205,25 @@ export function loadGardenState(): GardenState {
       }
     }
 
-    // Migrate habits from earlier garden key while honoring the night garden default
-    const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
-    if (legacyRaw) {
-      const parsed = JSON.parse(legacyRaw) as Partial<GardenState>;
-      if (Array.isArray(parsed.habits)) {
-        return {
-          userName: parsed.userName || 'Chandra',
-          dayOffset: typeof parsed.dayOffset === 'number' ? parsed.dayOffset : 0,
-          skyPreference: 'night',
-          habits: parsed.habits,
-        };
+    // Migrate habits from earlier garden keys while defaulting to Buddy and night garden
+    for (const legacyKey of LEGACY_KEYS) {
+      const legacyRaw = localStorage.getItem(legacyKey);
+      if (legacyRaw) {
+        const parsed = JSON.parse(legacyRaw) as Partial<GardenState>;
+        if (Array.isArray(parsed.habits)) {
+          const cleanName =
+            parsed.userName &&
+            parsed.userName !== 'Chandra' &&
+            parsed.userName !== 'Friend'
+              ? parsed.userName
+              : 'Buddy';
+          return {
+            userName: cleanName,
+            dayOffset: typeof parsed.dayOffset === 'number' ? parsed.dayOffset : 0,
+            skyPreference: 'night',
+            habits: parsed.habits,
+          };
+        }
       }
     }
 

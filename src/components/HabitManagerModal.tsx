@@ -7,19 +7,23 @@ import { FLOWER_SPECIES, SPECIES_LIST } from '../utils/gardenLogic';
 interface HabitManagerModalProps {
   isOpen: boolean;
   habits: Habit[];
+  userName: string;
   isNight: boolean;
   onClose: () => void;
   onAddHabit: (name: string, species: FlowerSpecies) => void;
   onRemoveHabit: (id: string) => void;
+  onUpdateUserName: (name: string) => void;
 }
 
 export const HabitManagerModal: React.FC<HabitManagerModalProps> = ({
   isOpen,
   habits,
+  userName,
   isNight,
   onClose,
   onAddHabit,
   onRemoveHabit,
+  onUpdateUserName,
 }) => {
   const [name, setName] = useState('');
   const [selectedSpecies, setSelectedSpecies] = useState<FlowerSpecies>('wild-tulip');
@@ -111,6 +115,31 @@ export const HabitManagerModal: React.FC<HabitManagerModalProps> = ({
 
             {/* Body */}
             <div className="space-y-6 overflow-y-auto px-6 py-5">
+              {/* Personalize Visitor Name */}
+              <div>
+                <label
+                  htmlFor="garden-visitor-name"
+                  className={`mb-1.5 block text-sm font-semibold ${
+                    isNight ? 'text-[#E5DEC9]' : 'text-[#3B4C3C]'
+                  }`}
+                >
+                  Your name
+                </label>
+                <input
+                  id="garden-visitor-name"
+                  type="text"
+                  value={userName === 'Buddy' ? '' : userName}
+                  onChange={(e) => onUpdateUserName(e.target.value)}
+                  placeholder="Buddy"
+                  maxLength={32}
+                  className={`min-h-[44px] w-full rounded-xl border px-4 py-2.5 text-sm focus:border-[#6B9E78] focus:outline-none focus:ring-2 focus:ring-[#6B9E78]/30 ${
+                    isNight
+                      ? 'border-[#33466E] bg-[#0F1930] text-[#FAF4E8] placeholder:text-[#7E8EAC]'
+                      : 'border-[#DFD3C2] bg-white text-[#293B2C] placeholder:text-[#96A095]'
+                  }`}
+                />
+              </div>
+
               {/* Add Habit Form */}
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>

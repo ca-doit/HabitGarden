@@ -200,6 +200,14 @@ export default function App() {
     }));
   };
 
+  const handleUpdateUserName = (rawName: string) => {
+    const cleaned = rawName.slice(0, 32);
+    setGarden((prev) => ({
+      ...prev,
+      userName: cleaned.trim().length > 0 ? cleaned : 'Buddy',
+    }));
+  };
+
   const isNight = timeOfDay === 'night';
   const isEvening = timeOfDay === 'evening';
   const isDarkSky = isNight || isEvening;
@@ -495,10 +503,12 @@ export default function App() {
       <HabitManagerModal
         isOpen={isManagerOpen}
         habits={garden.habits}
+        userName={garden.userName}
         isNight={isNight}
         onClose={() => setIsManagerOpen(false)}
         onAddHabit={handleAddHabit}
         onRemoveHabit={handleRemoveHabit}
+        onUpdateUserName={handleUpdateUserName}
       />
     </div>
   );
