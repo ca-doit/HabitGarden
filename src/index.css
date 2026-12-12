@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Quicksand", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
+  --color-cream: #FDF8F2;
+  --color-blush: #F6CAD2;
+  --color-sage: #6B9E78;
+  --color-meadow: #84B88A;
+  --color-bark: #7D5A44;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #0E162B;
+    color: #F4EFE6;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(-1.8deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes cloudDriftSlow {
+  0% {
+    transform: translateX(-6%);
+  }
+  50% {
+    transform: translateX(6%);
+  }
+  100% {
+    transform: translateX(-6%);
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes wingFlapLeft {
+  0%, 100% {
+    transform: scaleX(1) rotate(-6deg);
+  }
+  50% {
+    transform: scaleX(0.32) rotate(4deg);
+  }
+}
+
+@keyframes wingFlapRight {
+  0%, 100% {
+    transform: scaleX(1) rotate(6deg);
+  }
+  50% {
+    transform: scaleX(0.32) rotate(-4deg);
+  }
+}
+
+@keyframes flowerAuraPulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes fireflyGlow {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.75);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  70% {
+    opacity: 0.55;
+    transform: scale(0.95);
+  }
+}
+
+.animate-sway {
+  animation: gentleSway 4.8s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-cloud-slow {
+  animation: cloudDriftSlow 22s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: starTwinkle 3.2s ease-in-out infinite;
+}
+
+.animate-wing-left {
+  animation: wingFlapLeft 0.36s ease-in-out infinite;
+  transform-origin: center right;
+}
+
+.animate-wing-right {
+  animation: wingFlapRight 0.36s ease-in-out infinite;
+  transform-origin: center left;
+}
+
+.animate-aura-pulse {
+  animation: flowerAuraPulse 3.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-firefly-glow {
+  animation: fireflyGlow 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sway,
+  .animate-cloud-slow,
+  .animate-twinkle,
+  .animate-wing-left,
+  .animate-wing-right,
+  .animate-aura-pulse,
+  .animate-firefly-glow {
+    animation: none !important;
+  }
+}
